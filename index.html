@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>forty seven7 | الروابط الرسمية والحجوزات</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -23,6 +23,12 @@
             box-sizing: border-box;
             font-family: 'Cairo', sans-serif;
             -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            touch-action: pan-y;
+            overscroll-behavior-x: none;
+            overflow-x: hidden;
         }
 
         body {
@@ -148,17 +154,13 @@
             transition: transform 0.6s ease;
         }
 
-        .hotel-hero:hover img {
-            transform: scale(1.04);
-        }
-
         .hotel-badge {
             position: absolute;
             top: 12px;
             right: 12px;
-            background: rgba(9, 11, 16, 0.75);
+            background: rgba(9, 11, 16, 0.78);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.45);
             color: var(--gold-light);
             font-size: 11px;
             font-weight: 700;
@@ -210,10 +212,9 @@
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        .link-btn:hover {
-            transform: translateY(-2px);
+        .link-btn:active {
+            transform: scale(0.98);
             background: rgba(255, 255, 255, 0.08);
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
         }
 
         .btn-content {
@@ -246,32 +247,19 @@
         }
 
         .wa-direct .icon-box { background: rgba(16, 185, 129, 0.16); color: #10b981; }
-        .wa-direct:hover { border-color: #10b981; }
-
         .phone-call .icon-box { background: rgba(212, 175, 55, 0.16); color: #d4af37; }
-        .phone-call:hover { border-color: #d4af37; }
-
         .insta .icon-box { background: rgba(225, 48, 108, 0.16); color: #e1306c; }
-        .insta:hover { border-color: #e1306c; }
-
         .fb .icon-box { background: rgba(24, 119, 242, 0.16); color: #1877f2; }
-        .fb:hover { border-color: #1877f2; }
 
         .arrow-icon {
             color: var(--text-muted);
             font-size: 13px;
-            transition: transform 0.3s ease;
-        }
-
-        .link-btn:hover .arrow-icon {
-            transform: translateX(-4px);
-            color: #fff;
         }
 
         /* معرض صور الفندق */
         .gallery-section {
-            background: rgba(255, 255, 255, 0.025);
-            border: 1px solid var(--card-border);
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.28);
             border-radius: 20px;
             padding: 16px;
             text-align: right;
@@ -281,7 +269,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            gap: 8px;
         }
 
         .gallery-title {
@@ -293,15 +282,25 @@
             gap: 8px;
         }
 
-        .gallery-hint {
+        .gallery-pill {
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--gold-light);
             font-size: 11px;
-            color: var(--text-muted);
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            white-space: nowrap;
         }
 
         .gallery-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 9px;
         }
 
         .gallery-item {
@@ -310,7 +309,7 @@
             border-radius: 12px;
             overflow: hidden;
             cursor: pointer;
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.25);
         }
 
         .gallery-item:first-child {
@@ -322,18 +321,69 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.35s ease;
+            transition: transform 0.3s ease;
         }
 
-        .gallery-item:hover img {
-            transform: scale(1.08);
+        .gallery-item:active img {
+            transform: scale(0.97);
+        }
+
+        /* شارة التكبير الواضحة على كل صورة */
+        .zoom-indicator {
+            position: absolute;
+            bottom: 7px;
+            left: 7px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(9, 11, 16, 0.78);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+            pointer-events: none;
+        }
+
+        .gallery-item:first-child .zoom-indicator {
+            width: auto;
+            border-radius: 20px;
+            padding: 4px 11px;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        /* زر فتح المعرض الكامل */
+        .open-gallery-btn {
+            margin-top: 12px;
+            width: 100%;
+            padding: 11px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.08));
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--gold-light);
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+
+        .open-gallery-btn:active {
+            background: rgba(212, 175, 55, 0.32);
         }
 
         /* نافذة تكبير الصور (Lightbox) بمسار ثابت للأزرار */
         .lightbox-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.94);
+            background: rgba(0, 0, 0, 0.95);
             backdrop-filter: blur(8px);
             display: none;
             flex-direction: column;
@@ -341,6 +391,7 @@
             align-items: center;
             z-index: 2000;
             padding: 25px 15px 45px;
+            touch-action: pan-y;
         }
 
         .lightbox-overlay.active {
@@ -354,7 +405,7 @@
             background: rgba(255, 255, 255, 0.08);
             padding: 5px 16px;
             border-radius: 20px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.35);
         }
 
         .lightbox-stage {
@@ -473,7 +524,7 @@
                     <div class="icon-box"><i class="fab fa-instagram"></i></div>
                     <div class="btn-text-group">
                         <span>حساب الإنستغرام الرسمي</span>
-                        <span class="btn-subtext">@forty._seven7</span>
+                        <span class="btn-subtext" dir="ltr">@forty._seven7</span>
                     </div>
                 </div>
                 <i class="fas fa-chevron-left arrow-icon"></i>
@@ -499,18 +550,47 @@
                     <i class="fas fa-images"></i>
                     <span>جولة في أرجاء الفندق</span>
                 </div>
-                <span class="gallery-hint">اضغط للتكبير</span>
+                <button type="button" class="gallery-pill" onclick="openLightbox(0)">
+                    <i class="fas fa-expand-alt"></i>
+                    <span>اضغط للتكبير</span>
+                </button>
             </div>
 
             <div class="gallery-grid">
-                <div class="gallery-item" onclick="openLightbox(0)"><img src="hot1.jpg" alt="forty seven7 - 1"></div>
-                <div class="gallery-item" onclick="openLightbox(1)"><img src="hot2.jpg" alt="forty seven7 - 2"></div>
-                <div class="gallery-item" onclick="openLightbox(2)"><img src="hot3.jpg" alt="forty seven7 - 3"></div>
-                <div class="gallery-item" onclick="openLightbox(3)"><img src="hot4.jpg" alt="forty seven7 - 4"></div>
-                <div class="gallery-item" onclick="openLightbox(4)"><img src="hot5.jpg" alt="forty seven7 - 5"></div>
-                <div class="gallery-item" onclick="openLightbox(5)"><img src="hot6.jpg" alt="forty seven7 - 6"></div>
-                <div class="gallery-item" onclick="openLightbox(6)"><img src="hot7.jpg" alt="forty seven7 - 7"></div>
+                <div class="gallery-item" onclick="openLightbox(0)">
+                    <img src="hot1.jpg" alt="forty seven7 - 1">
+                    <div class="zoom-indicator"><i class="fas fa-search-plus"></i><span>تكبير الصورة</span></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(1)">
+                    <img src="hot2.jpg" alt="forty seven7 - 2">
+                    <div class="zoom-indicator"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(2)">
+                    <img src="hot3.jpg" alt="forty seven7 - 3">
+                    <div class="zoom-indicator"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(3)">
+                    <img src="hot4.jpg" alt="forty seven7 - 4">
+                    <div class="zoom-indicator"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(4)">
+                    <img src="hot5.jpg" alt="forty seven7 - 5">
+                    <div class="zoom-indicator"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(5)">
+                    <img src="hot6.jpg" alt="forty seven7 - 6">
+                    <div class="zoom-indicator"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(6)">
+                    <img src="hot7.jpg" alt="forty seven7 - 7">
+                    <div class="zoom-indicator"><i class="fas fa-search-plus"></i></div>
+                </div>
             </div>
+
+            <button type="button" class="open-gallery-btn" onclick="openLightbox(0)">
+                <i class="fas fa-images"></i>
+                <span>استعراض جميع صور الغرف والمرافق (7 صور)</span>
+            </button>
         </div>
 
         <div class="footer">
@@ -522,7 +602,7 @@
     <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
         <div class="lightbox-counter" id="lightboxCounter" onclick="event.stopPropagation()">1 / 7</div>
         
-        <div class="lightbox-stage">
+        <div class="lightbox-stage" id="lightboxStage">
             <img src="" alt="صورة الفندق" class="lightbox-img" id="lightboxImg" onclick="event.stopPropagation()">
         </div>
 
@@ -534,7 +614,12 @@
     </div>
 
     <script>
-        // إخفاء شاشة الترحيب خلال 2.5 ثانية كحد أقصى دون انتظار اكتمال تحميل الصور
+        // منع التكبير بالإيماءات على iOS Safari
+        document.addEventListener('gesturestart', function (e) {
+            e.preventDefault();
+        });
+
+        // إخفاء شاشة الترحيب خلال 2.5 ثانية كحد أقصى
         setTimeout(() => {
             const splash = document.getElementById('welcomeSplash');
             if (splash) splash.classList.add('hidden');
@@ -571,6 +656,19 @@
             currentImgIndex = (currentImgIndex + step + hotelImages.length) % hotelImages.length;
             updateLightboxView();
         }
+
+        // دعم التمرير بالإصبع (Swipe) للتنقل بين الصور المكبرة
+        let touchStartX = 0;
+        const stage = document.getElementById('lightboxStage');
+        stage.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchStartX - touchEndX > 40) changeImage(-1);
+            if (touchEndX - touchStartX > 40) changeImage(1);
+        }, { passive: true });
     </script>
 
 </body>
