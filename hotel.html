@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>forty seven7 | الروابط الرسمية والحجوزات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #090b10;
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --card-border: rgba(212, 175, 55, 0.18);
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(212, 175, 55, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 85% 90%, rgba(180, 130, 30, 0.10) 0%, transparent 45%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px 15px;
+        }
+
+        /* شاشة الترحيب */
+        .welcome-splash {
+            position: fixed;
+            inset: 0;
+            background: #090b10;
+            background-image: radial-gradient(circle at center, rgba(212, 175, 55, 0.16) 0%, transparent 65%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        .welcome-splash.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .splash-icon {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 2px solid var(--gold-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            color: var(--gold-primary);
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.3);
+            margin-bottom: 18px;
+            background: rgba(212, 175, 55, 0.06);
+        }
+
+        .splash-title {
+            font-family: 'Playfair Display', 'Cairo', serif;
+            font-size: 36px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #f3e5ab, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.5px;
+            direction: ltr;
+        }
+
+        .splash-sub {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-top: 6px;
+            margin-bottom: 24px;
+        }
+
+        /* شريط التحميل بدون أرقام */
+        .loading-bar-container {
+            width: 210px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #b8860b, #d4af37, #f3e5ab);
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
+            animation: fillProgress 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes fillProgress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: rgba(15, 19, 28, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75);
+            text-align: center;
+        }
+
+        /* غلاف الهوتيل العلوي */
+        .hotel-hero {
+            position: relative;
+            width: 100%;
+            height: 185px;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 18px;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+        }
+
+        .hotel-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .hotel-hero:hover img {
+            transform: scale(1.04);
+        }
+
+        .hotel-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(9, 11, 16, 0.75);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .brand-title {
+            font-family: 'Playfair Display', 'Cairo', serif;
+            font-size: 34px;
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #f3e5ab, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            direction: ltr;
+        }
+
+        .brand-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        /* أزرار التواصل */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            margin-bottom: 26px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 18px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .link-btn:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            text-align: right;
+        }
+
+        .btn-text-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .btn-subtext {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+
+        .wa-direct .icon-box { background: rgba(16, 185, 129, 0.16); color: #10b981; }
+        .wa-direct:hover { border-color: #10b981; }
+
+        .phone-call .icon-box { background: rgba(212, 175, 55, 0.16); color: #d4af37; }
+        .phone-call:hover { border-color: #d4af37; }
+
+        .insta .icon-box { background: rgba(225, 48, 108, 0.16); color: #e1306c; }
+        .insta:hover { border-color: #e1306c; }
+
+        .fb .icon-box { background: rgba(24, 119, 242, 0.16); color: #1877f2; }
+        .fb:hover { border-color: #1877f2; }
+
+        .arrow-icon {
+            color: var(--text-muted);
+            font-size: 13px;
+            transition: transform 0.3s ease;
+        }
+
+        .link-btn:hover .arrow-icon {
+            transform: translateX(-4px);
+            color: #fff;
+        }
+
+        /* معرض صور الفندق */
+        .gallery-section {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 16px;
+            text-align: right;
+        }
+
+        .gallery-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .gallery-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gallery-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* جعل الصورة السابعة عريضة لتناسق الشبكة */
+        .gallery-item:first-child {
+            grid-column: span 3;
+            aspect-ratio: 16 / 9;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item::after {
+            content: '\f00e';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            font-size: 16px;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        /* نافذة تكبير الصور (Lightbox) */
+        .lightbox-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 15px;
+        }
+
+        .lightbox-overlay.active {
+            display: flex;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 92vw;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 78vh;
+            border-radius: 16px;
+            border: 2px solid var(--gold-primary);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+            object-fit: contain;
+        }
+
+        .lightbox-controls {
+            display: flex;
+            gap: 15px;
+            margin-top: 14px;
+        }
+
+        .lb-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .lb-btn:hover {
+            background: var(--gold-primary);
+            color: #000;
+        }
+
+        .footer {
+            margin-top: 22px;
+            font-size: 12px;
+            color: #64748b;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الترحيب -->
+    <div class="welcome-splash" id="welcomeSplash">
+        <div class="splash-icon">
+            <i class="fas fa-hotel"></i>
+        </div>
+        <div class="splash-title">forty seven7</div>
+        <div class="splash-sub">أهلاً وسهلاً بكم • تجربة إقامة استثنائية</div>
+        <div class="loading-bar-container">
+            <div class="loading-bar-fill"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- صورة الغلاف الرئيسية للفندق -->
+        <div class="hotel-hero">
+            <img src="hot1.jpg" alt="forty seven7 Hotel">
+            <div class="hotel-badge">
+                <i class="fas fa-crown" style="color: #d4af37;"></i>
+                <span>ضيافة فندقية راقية</span>
+            </div>
+        </div>
+
+        <h1 class="brand-title">forty seven7</h1>
+        <p class="brand-subtitle">أهلاً بكم في المنصة الرسمية للفندق • للحجوزات والاستفسارات</p>
+
+        <!-- أزرار التواصل -->
+        <div class="links-list">
+            <!-- 1. واتساب مباشر برسالة أنيقة -->
+            <a href="https://wa.me/963985290296?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%88%D8%B1%D8%AD%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%AD%D8%AC%D9%88%D8%B2%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%BA%D8%B1%D9%81%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%81%D9%8A%20%D9%81%D9%86%D8%AF%D9%82%20forty%20seven7." target="_blank" class="link-btn wa-direct">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-whatsapp"></i></div>
+                    <div class="btn-text-group">
+                        <span>تواصل وحجز عبر واتساب</span>
+                        <span class="btn-subtext" dir="ltr">0985 290 296</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- 2. اتصال هاتفي مباشر -->
+            <a href="tel:0985290296" class="link-btn phone-call">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
+                    <div class="btn-text-group">
+                        <span>اتصال هاتفي مباشر بالاستقبال</span>
+                        <span class="btn-subtext" dir="ltr">0985 290 296</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- 3. إنستغرام -->
+            <a href="https://www.instagram.com/forty._seven7?dmpr=MWc2OTY4eHVueXFvaQ==" target="_blank" class="link-btn insta">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-instagram"></i></div>
+                    <div class="btn-text-group">
+                        <span>حساب الإنستغرام الرسمي</span>
+                        <span class="btn-subtext">@forty._seven7</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+
+            <!-- 4. فيسبوك -->
+            <a href="https://www.facebook.com/profile.php?id=61587483724639&mibextid=wwXIfr&mibextid=wwXIfr" target="_blank" class="link-btn fb">
+                <div class="btn-content">
+                    <div class="icon-box"><i class="fab fa-facebook-f"></i></div>
+                    <div class="btn-text-group">
+                        <span>صفحة الفيسبوك الرسمية</span>
+                        <span class="btn-subtext">forty seven7</span>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-left arrow-icon"></i>
+            </a>
+        </div>
+
+        <!-- معرض صور الهوتيل (7 صور) -->
+        <div class="gallery-section">
+            <div class="gallery-header">
+                <div class="gallery-title">
+                    <i class="fas fa-images"></i>
+                    <span>جولة في أرجاء الفندق</span>
+                </div>
+                <span class="gallery-hint">اضغط للتكبير</span>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(0)"><img src="hot1.jpg" alt="forty seven7 - 1"></div>
+                <div class="gallery-item" onclick="openLightbox(1)"><img src="hot2.jpg" alt="forty seven7 - 2"></div>
+                <div class="gallery-item" onclick="openLightbox(2)"><img src="hot3.jpg" alt="forty seven7 - 3"></div>
+                <div class="gallery-item" onclick="openLightbox(3)"><img src="hot4.jpg" alt="forty seven7 - 4"></div>
+                <div class="gallery-item" onclick="openLightbox(4)"><img src="hot5.jpg" alt="forty seven7 - 5"></div>
+                <div class="gallery-item" onclick="openLightbox(5)"><img src="hot6.jpg" alt="forty seven7 - 6"></div>
+                <div class="gallery-item" onclick="openLightbox(6)"><img src="hot7.jpg" alt="forty seven7 - 7"></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            جميع الحقوق محفوظة © <span dir="ltr">forty seven7</span>
+        </div>
+    </div>
+
+    <!-- نافذة عرض الصور المكبرة -->
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <img src="" alt="صورة الفندق" class="lightbox-img" id="lightboxImg">
+            <div class="lightbox-controls">
+                <button class="lb-btn" onclick="changeImage(-1)" title="السابق"><i class="fas fa-chevron-right"></i></button>
+                <button class="lb-btn" onclick="closeLightbox(event)" title="إغلاق"><i class="fas fa-times"></i></button>
+                <button class="lb-btn" onclick="changeImage(1)" title="التالي"><i class="fas fa-chevron-left"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إخفاء شاشة الترحيب بعد اكتمال شريط التحميل (2.3 ثانية)
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('welcomeSplash').classList.add('hidden');
+            }, 2300);
+        });
+
+        // مصفوفة صور الفندق
+        const hotelImages = [
+            'hot1.jpg',
+            'hot2.jpg',
+            'hot3.jpg',
+            'hot4.jpg',
+            'hot5.jpg',
+            'hot6.jpg',
+            'hot7.jpg'
+        ];
+        let currentImgIndex = 0;
+
+        function openLightbox(index) {
+            currentImgIndex = index;
+            document.getElementById('lightboxImg').src = hotelImages[currentImgIndex];
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox(e) {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        function changeImage(step) {
+            currentImgIndex = (currentImgIndex + step + hotelImages.length) % hotelImages.length;
+            document.getElementById('lightboxImg').src = hotelImages[currentImgIndex];
+        }
+    </script>
+
+</body>
+</html>
