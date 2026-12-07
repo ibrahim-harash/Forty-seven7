@@ -22,6 +22,7 @@
             padding: 0;
             box-sizing: border-box;
             font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
@@ -48,7 +49,7 @@
             justify-content: center;
             align-items: center;
             z-index: 9999;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
         }
 
         .welcome-splash.hidden {
@@ -106,7 +107,7 @@
             background: linear-gradient(90deg, #b8860b, #d4af37, #f3e5ab);
             border-radius: 10px;
             box-shadow: 0 0 12px rgba(212, 175, 55, 0.7);
-            animation: fillProgress 2.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            animation: fillProgress 2.4s linear forwards;
         }
 
         @keyframes fillProgress {
@@ -312,7 +313,6 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* جعل الصورة السابعة عريضة لتناسق الشبكة */
         .gallery-item:first-child {
             grid-column: span 3;
             aspect-ratio: 16 / 9;
@@ -329,55 +329,48 @@
             transform: scale(1.08);
         }
 
-        .gallery-item::after {
-            content: '\f00e';
-            font-family: 'Font Awesome 6 Free';
-            font-weight: 900;
-            position: absolute;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.35);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.25s ease;
-            font-size: 16px;
-        }
-
-        .gallery-item:hover::after {
-            opacity: 1;
-        }
-
-        /* نافذة تكبير الصور (Lightbox) */
+        /* نافذة تكبير الصور (Lightbox) بمسار ثابت للأزرار */
         .lightbox-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.92);
+            background: rgba(0, 0, 0, 0.94);
             backdrop-filter: blur(8px);
             display: none;
-            justify-content: center;
+            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
             z-index: 2000;
-            padding: 15px;
+            padding: 25px 15px 45px;
         }
 
         .lightbox-overlay.active {
             display: flex;
         }
 
-        .lightbox-content {
-            position: relative;
+        .lightbox-counter {
+            color: var(--gold-light);
+            font-size: 14px;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 5px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .lightbox-stage {
+            flex: 1;
+            width: 100%;
             max-width: 92vw;
-            max-height: 85vh;
             display: flex;
-            flex-direction: column;
             align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin: 15px 0;
         }
 
         .lightbox-img {
             max-width: 100%;
-            max-height: 78vh;
+            max-height: 68vh;
             border-radius: 16px;
             border: 2px solid var(--gold-primary);
             box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
@@ -386,28 +379,32 @@
 
         .lightbox-controls {
             display: flex;
-            gap: 15px;
-            margin-top: 14px;
+            align-items: center;
+            justify-content: center;
+            gap: 22px;
+            height: 50px;
+            flex-shrink: 0;
         }
 
         .lb-btn {
             background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.45);
             color: #fff;
-            width: 42px;
-            height: 42px;
+            width: 48px;
+            height: 48px;
             border-radius: 50%;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 17px;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s;
+            transition: transform 0.15s ease, background 0.15s ease;
         }
 
-        .lb-btn:hover {
+        .lb-btn:active {
             background: var(--gold-primary);
             color: #000;
+            transform: scale(0.92);
         }
 
         .footer {
@@ -522,24 +519,26 @@
     </div>
 
     <!-- نافذة عرض الصور المكبرة -->
-    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox(event)">
-        <div class="lightbox-content" onclick="event.stopPropagation()">
-            <img src="" alt="صورة الفندق" class="lightbox-img" id="lightboxImg">
-            <div class="lightbox-controls">
-                <button class="lb-btn" onclick="changeImage(-1)" title="السابق"><i class="fas fa-chevron-right"></i></button>
-                <button class="lb-btn" onclick="closeLightbox(event)" title="إغلاق"><i class="fas fa-times"></i></button>
-                <button class="lb-btn" onclick="changeImage(1)" title="التالي"><i class="fas fa-chevron-left"></i></button>
-            </div>
+    <div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-counter" id="lightboxCounter" onclick="event.stopPropagation()">1 / 7</div>
+        
+        <div class="lightbox-stage">
+            <img src="" alt="صورة الفندق" class="lightbox-img" id="lightboxImg" onclick="event.stopPropagation()">
+        </div>
+
+        <div class="lightbox-controls" onclick="event.stopPropagation()">
+            <button class="lb-btn" onclick="changeImage(-1)" title="السابق"><i class="fas fa-chevron-right"></i></button>
+            <button class="lb-btn" onclick="closeLightbox()" title="إغلاق"><i class="fas fa-times"></i></button>
+            <button class="lb-btn" onclick="changeImage(1)" title="التالي"><i class="fas fa-chevron-left"></i></button>
         </div>
     </div>
 
     <script>
-        // إخفاء شاشة الترحيب بعد اكتمال شريط التحميل (2.3 ثانية)
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('welcomeSplash').classList.add('hidden');
-            }, 2300);
-        });
+        // إخفاء شاشة الترحيب خلال 2.5 ثانية كحد أقصى دون انتظار اكتمال تحميل الصور
+        setTimeout(() => {
+            const splash = document.getElementById('welcomeSplash');
+            if (splash) splash.classList.add('hidden');
+        }, 2500);
 
         // مصفوفة صور الفندق
         const hotelImages = [
@@ -553,19 +552,24 @@
         ];
         let currentImgIndex = 0;
 
+        function updateLightboxView() {
+            document.getElementById('lightboxImg').src = hotelImages[currentImgIndex];
+            document.getElementById('lightboxCounter').innerText = (currentImgIndex + 1) + ' / ' + hotelImages.length;
+        }
+
         function openLightbox(index) {
             currentImgIndex = index;
-            document.getElementById('lightboxImg').src = hotelImages[currentImgIndex];
+            updateLightboxView();
             document.getElementById('lightbox').classList.add('active');
         }
 
-        function closeLightbox(e) {
+        function closeLightbox() {
             document.getElementById('lightbox').classList.remove('active');
         }
 
         function changeImage(step) {
             currentImgIndex = (currentImgIndex + step + hotelImages.length) % hotelImages.length;
-            document.getElementById('lightboxImg').src = hotelImages[currentImgIndex];
+            updateLightboxView();
         }
     </script>
 
