@@ -64,19 +64,15 @@
             pointer-events: none;
         }
 
-        .splash-icon {
-            width: 85px;
-            height: 85px;
+        .splash-logo {
+            width: 112px;
+            height: 112px;
             border-radius: 50%;
-            border: 2px solid var(--gold-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 34px;
-            color: var(--gold-primary);
-            box-shadow: 0 0 35px rgba(212, 175, 55, 0.3);
+            object-fit: cover;
+            border: 3px solid var(--gold-primary);
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.35);
             margin-bottom: 18px;
-            background: rgba(212, 175, 55, 0.06);
+            background-color: #141822;
         }
 
         .splash-title {
@@ -135,40 +131,17 @@
             text-align: center;
         }
 
-        /* غلاف الهوتيل العلوي */
-        .hotel-hero {
-            position: relative;
-            width: 100%;
-            height: 185px;
-            border-radius: 20px;
-            overflow: hidden;
-            margin-bottom: 18px;
-            border: 1px solid rgba(212, 175, 55, 0.35);
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-        }
-
-        .hotel-hero img {
-            width: 100%;
-            height: 100%;
+        /* شعار الفندق في رأس الواجهة الرئيسية */
+        .brand-logo-img {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 14px;
+            border-radius: 50%;
             object-fit: cover;
-            transition: transform 0.6s ease;
-        }
-
-        .hotel-badge {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background: rgba(9, 11, 16, 0.78);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(212, 175, 55, 0.45);
-            color: var(--gold-light);
-            font-size: 11px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            gap: 5px;
+            display: block;
+            border: 3px solid var(--gold-primary);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.32);
+            background-color: #141822;
         }
 
         .brand-title {
@@ -469,9 +442,7 @@
 
     <!-- شاشة الترحيب -->
     <div class="welcome-splash" id="welcomeSplash">
-        <div class="splash-icon">
-            <i class="fas fa-hotel"></i>
-        </div>
+        <img src="hotel.jpg" alt="شعار forty seven7" class="splash-logo">
         <div class="splash-title">forty seven7</div>
         <div class="splash-sub">أهلاً وسهلاً بكم • تجربة إقامة استثنائية</div>
         <div class="loading-bar-container">
@@ -480,14 +451,8 @@
     </div>
 
     <div class="container">
-        <!-- صورة الغلاف الرئيسية للفندق -->
-        <div class="hotel-hero">
-            <img src="hot1.jpg" alt="forty seven7 Hotel">
-            <div class="hotel-badge">
-                <i class="fas fa-crown" style="color: #d4af37;"></i>
-                <span>ضيافة فندقية راقية</span>
-            </div>
-        </div>
+        <!-- شعار الفندق في رأس الواجهة الرئيسية -->
+        <img src="hotel.jpg" alt="شعار فندق forty seven7" class="brand-logo-img">
 
         <h1 class="brand-title">forty seven7</h1>
         <p class="brand-subtitle">أهلاً بكم في المنصة الرسمية للفندق • للحجوزات والاستفسارات</p>
